@@ -1,5 +1,5 @@
 import { LINE_COUNT } from '../constants/configurations'
-import { ROW_STRINGS, COLUMN_STRINGS } from '../constants/stgings'
+import { ROW_STRINGS, COLUMN_STRINGS } from '../constants/strings'
 
 import * as gameModel from '../models/game'
 

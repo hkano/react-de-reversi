@@ -222,11 +222,7 @@
   text-decoration: underline;
 }
 
-.game-info ol li a div {
-  display: inline;
-}
-
-.game-info ol li a div span.black {
+.game-info ol li a span.black {
   background-color: #000;
   border: solid 1px #000;
   border-radius: 28px;
@@ -235,26 +231,11 @@
   width: 12px;
 }
 
-.game-info ol li a div span.white {
+.game-info ol li a span.white {
   background-color: #fff;
   border: solid 1px #666;
   border-radius: 24px;
   display: inline-flex;
   height: 12px;
   width: 12px;
-}
-
-.footer {
-  text-align: center;
-}
-
-.footer-ads {
-  margin: 20px 0;
-}
-
-.footer-ads ins {
-  display: block;
-  height: 60px;
-  margin: 0 auto;
-  width: 468px;
 }

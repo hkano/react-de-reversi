@@ -1,16 +1,16 @@
 # React (with Redux) de Reversi
 
 <p align="center">
-  <a href="http://hkano.github.io/react-de-reversi">
+  <a href="https://hkano.github.io/react-de-reversi">
     <img alt="react-de-reversi" src="https://hkano.github.io/react-de-reversi/reversi.png" width="300" height="260"><br>
-    http://hkano.github.io/react-de-reversi
+    https://hkano.github.io/react-de-reversi
   </a>
 </p>
 
 ## Install packages
 
 ```
-$ yarn install
+$ npm install
 ```
 
 ## Development
@@ -18,14 +18,13 @@ $ yarn install
 ### run
 
 ```
-$ yarn start
+$ npm run dev
 ```
 
-or
+### test
 
 ```
-$ # Using HTTPS in Development
-$ HTTPS=true yarn start
+$ npm test
 ```
 
 ## Deploy
@@ -34,9 +33,9 @@ $ HTTPS=true yarn start
 
 ```
 $ # Be Careful!!
-$ yarn run deploy
+$ npm run deploy
 ```
 
 ## Thank
 
-This project was bootstrapped with [Create React App](https://github.com/facebookincubator/create-react-app).
+This project was bootstrapped with [Create React App](https://github.com/facebookincubator/create-react-app) and migrated to [Vite](https://vite.dev/).
