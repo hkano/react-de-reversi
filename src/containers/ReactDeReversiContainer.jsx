@@ -17,7 +17,7 @@ class ReactDeReversiContainer extends Component {
   render() {
     return (
       <ReactDeReversi
-        { ...this.props }
+        {...this.props}
       />
     )
   }

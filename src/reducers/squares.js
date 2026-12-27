@@ -29,33 +29,34 @@ function initialSquares() {
   return squares
 }
 
-const squares = ( state = initialSquaresState, action ) => {
+const squares = (state = initialSquaresState, action) => {
   if (action.type !== actionTypes.SQUARE && action.type !== actionTypes.MOVE) {
     return state
   }
 
-  let { histories, numbers } = state
-  let squares = Object.assign({}, histories[histories.length - 1])
+  let histories = state.histories.slice()
+  let numbers = state.numbers.slice()
+  let currentSquares = Object.assign({}, histories[histories.length - 1])
   let step
 
   if (action.type === actionTypes.SQUARE) {
     const number = action.number
     step = numbers.length
 
-    if (squares[number] || !squareModel.canPlace(squares, number, step)) {
+    if (currentSquares[number] || !squareModel.canPlace(currentSquares, number, step)) {
       return state
     }
 
-    squares[number] = gameModel.color(step)
-    squares = squareModel.turnSquare(squares, number, step)
-    histories.push(squares)
+    currentSquares[number] = gameModel.color(step)
+    currentSquares = squareModel.turnSquare(currentSquares, number, step)
+    histories.push(currentSquares)
     numbers.push(number)
   }
 
   if (action.type === actionTypes.MOVE) {
     step = action.step
 
-    squares = histories[step]
+    currentSquares = Object.assign({}, histories[step])
     histories = histories.slice(0, step + 1)
     numbers = numbers.slice(0, step + 1)
   }
@@ -63,10 +64,10 @@ const squares = ( state = initialSquaresState, action ) => {
   // skip
   let i = 1
   while (i <= 2) {
-    if (squareModel.canPlaceAny(squares, step + i) || gameModel.isGameEnd(squares, numbers)) {
+    if (squareModel.canPlaceAny(currentSquares, step + i) || gameModel.isGameEnd(currentSquares, numbers)) {
       break
     } else {
-      histories.push(squares)
+      histories.push(currentSquares)
       numbers.push(0)
       i++
     }
@@ -74,8 +75,8 @@ const squares = ( state = initialSquaresState, action ) => {
 
   return {
     ...state,
-    histories: histories,
-    numbers: numbers,
+    histories,
+    numbers,
   }
 }
 

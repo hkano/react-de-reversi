@@ -2,17 +2,17 @@ import React from 'react'
 import Square from './Square'
 
 import { LINE_COUNT } from '../constants/configurations'
-import { ROW_STRINGS, COLUMN_STRINGS } from '../constants/stgings'
+import { ROW_STRINGS, COLUMN_STRINGS } from '../constants/strings'
 
 import * as squareModel from '../models/square'
 
 const renderSquare = (squares, number, canPlace, displayGuide, onClick) => {
   return <Square
-    key={ "square-" + number }
-    value={ squares[number] }
-    canPlace={ canPlace }
-    displayGuide={ displayGuide }
-    onClick={ () => onClick(number) }
+    key={"square-" + number}
+    value={squares[number]}
+    canPlace={canPlace}
+    displayGuide={displayGuide}
+    onClick={() => onClick(number)}
   />
 }
 
@@ -23,12 +23,12 @@ const Board = ({ squares, step, displayGuide, onClick }) => {
 
   let row = 0
   while (row < LINE_COUNT) {
-    boardRowNumbers.push(<div key={ "board-row-number-" + (row + 1) } className="row-number">{ ROW_STRINGS[row] }</div>)
+    boardRowNumbers.push(<div key={"board-row-number-" + (row + 1)} className="row-number">{ROW_STRINGS[row]}</div>)
     row++
   }
   let column = 0
   while (column < LINE_COUNT) {
-    boardColumnNumbers.push(<div key={ "board-column-number-" + (column + 1) } className="column-number">{ COLUMN_STRINGS[column] }</div>)
+    boardColumnNumbers.push(<div key={"board-column-number-" + (column + 1)} className="column-number">{COLUMN_STRINGS[column]}</div>)
     column++
   }
   row = 0
@@ -40,20 +40,20 @@ const Board = ({ squares, step, displayGuide, onClick }) => {
       rowSquares.push(renderSquare(squares, number, squareModel.canPlace(squares, number, step), displayGuide, onClick))
       column++
     }
-    boardBody.push(<div key={ "board-body-row-" + (row + 1) } className="body-row">{ rowSquares }</div>)
+    boardBody.push(<div key={"board-body-row-" + (row + 1)} className="body-row">{rowSquares}</div>)
     row++
   }
 
   return (
     <div className="board">
       <div className="column-numbers">
-        { boardColumnNumbers }
+        {boardColumnNumbers}
       </div>
       <div className="row-numbers">
-        { boardRowNumbers }
+        {boardRowNumbers}
       </div>
       <div className="body">
-        { boardBody }
+        {boardBody}
       </div>
     </div>
   )

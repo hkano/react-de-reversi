@@ -8,23 +8,24 @@ const status = (squares, numbers) => {
     return gameModel.calculateWinner(squares)
   }
   return (
-    <div>
+    <>
       {'Next player: '}
-      <span className={ gameModel.color(step) }></span>
+      <span className={gameModel.color(step)}></span>
       [{gameModel.isBlackMove(step) ? '1st' : '2nd'}]
-    </div>
+    </>
   )
 }
 
-const Info = ({ squares, numbers, onClick }) => (
+const Info = ({ squares, numbers, movesListRef, onClick }) => (
   <div className="info">
-    <span>{ status(squares, numbers) }</span>
+    <span>{status(squares, numbers)}</span>
     <div className="count">
-      <span className="black"></span> { gameModel.countBlack(squares) } - { gameModel.countWhite(squares) } <span className="white"></span>
+      <span className="black"></span> {gameModel.countBlack(squares)} - {gameModel.countWhite(squares)} <span className="white"></span>
     </div>
     <Moves
-      numbers={ numbers }
-      onClick={ onClick }
+      numbers={numbers}
+      movesListRef={movesListRef}
+      onClick={onClick}
     />
   </div>
 )

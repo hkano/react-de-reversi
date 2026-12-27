@@ -7,8 +7,8 @@ const Square = ({ value, displayGuide, canPlace, onClick }) => {
     className += ' ' + (canPlace ? 'square-o' : 'square-x')
   }
   return (
-    <button className={ className } onClick={ onClick }>
-      <span className={ name }></span>
+    <button className={className} onClick={onClick}>
+      <span className={name}></span>
     </button>
   )
 }

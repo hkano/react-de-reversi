@@ -4,8 +4,8 @@ import GuideButton from './GuideButton'
 const Menu = ({ displayGuide, onClick }) => (
   <div className="menu">
     <GuideButton
-      value={ displayGuide }
-      onClick={ onClick }
+      value={displayGuide}
+      onClick={onClick}
     />
   </div>
 )
