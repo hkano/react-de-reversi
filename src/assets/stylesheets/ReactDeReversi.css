@@ -49,6 +49,7 @@
   margin-right: -1px;
   margin-top: -1px;
   padding: 1px 0 0 2px;
+  touch-action: manipulation;
   width: 34px;
 }
 
@@ -126,6 +127,7 @@
   height: 30px;
   margin: 0 5px;
   padding: 2px;
+  touch-action: manipulation;
   width: 80px;
 }
 
@@ -238,4 +240,72 @@
   display: inline-flex;
   height: 12px;
   width: 12px;
+}
+
+@media (max-width: 600px) {
+  .title-bar {
+    padding: 8px 12px;
+  }
+
+  .title-bar .logo {
+    padding-top: 8px;
+  }
+
+  .title-bar h2 {
+    font-size: 18px;
+    margin: 8px 0;
+  }
+
+  .game {
+    align-items: center;
+    flex-direction: column;
+    margin-top: 16px;
+    padding: 0 12px 24px;
+  }
+
+  .game-board {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+  }
+
+  .game-board .board {
+    margin-left: 20px;
+    margin-top: 24px;
+  }
+
+  .game-board .board .row-numbers {
+    left: -28px;
+  }
+
+  .game-menu {
+    margin-left: 0;
+    margin-top: 16px;
+  }
+
+  .game-menu button {
+    height: 36px;
+    width: 100px;
+  }
+
+  .game-info {
+    margin-left: 0;
+    margin-top: 20px;
+    width: 284px;
+  }
+
+  .game-info .info {
+    text-align: center;
+  }
+
+  .game-info ol {
+    height: 180px;
+    text-align: left;
+  }
+
+  .game-info ol li {
+    height: 28px;
+    line-height: 28px;
+  }
 }
