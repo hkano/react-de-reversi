@@ -248,7 +248,9 @@
   }
 
   .title-bar .logo {
+    height: auto;
     padding-top: 8px;
+    width: 120px;
   }
 
   .title-bar h2 {
